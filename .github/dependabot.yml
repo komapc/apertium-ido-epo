@@ -1,0 +1,15 @@
+version: 2
+updates:
+  # Monthly version-update PRs (security alerts are on separately).
+  # pip: only the dev evaluation scripts have Python deps.
+  - package-ecosystem: pip
+    directory: /dev
+    schedule:
+      interval: monthly
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
